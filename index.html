@@ -413,7 +413,7 @@
     // ==========================================
     // GOOGLE APPS SCRIPT URL (YAHAN PASTE KAREIN)
     // ==========================================
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzue3iZ2c2qcTJ7To45eD_Pt2SpanjeBr7iZSCHiB2mjoH7VhO1z8Lw3AT64G5RFlBz/exec";
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxzBaE9KDoU-FpkWx1y6icF0AqwQO-vRU31PsuqJGBdg3SC5viD75WH60s5cJs1F9xN/exec";
 
     let currentIssue = "";
     let userPhone = "";
@@ -479,15 +479,17 @@
     }
 
     // ==========================================
-    // 3. TELEGRAM SEND VIA GOOGLE SCRIPT
+    // 3. TELEGRAM SEND VIA GOOGLE SCRIPT (FormData Fix)
     // ==========================================
     async function sendToTelegram(message) {
       try {
-        // Google Scripts mein data bhejne ka sahi tarika
+        // FormData ka use karke data bhejenge (CORS error se bachne ke liye)
+        var formData = new FormData();
+        formData.append("message", message);
+
         await fetch(GOOGLE_SCRIPT_URL, {
           method: 'POST',
-          body: JSON.stringify({ message: message }),
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' } 
+          body: formData
         });
       } catch (e) {
         console.error("Telegram Error:", e);
